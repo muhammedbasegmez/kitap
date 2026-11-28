@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kitapligim-pwa-v2';
+const CACHE_NAME = 'kitapligim-pwa-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -27,7 +27,6 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
-  // Google Books ve Open Library API istekleri için önce interneti dene
   if (url.hostname.includes('googleapis.com') || url.hostname.includes('openlibrary.org')) {
     event.respondWith(
       fetch(event.request).catch(() => new Response(JSON.stringify({ items: [], docs: [] }), {
@@ -37,7 +36,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Uygulama dosyaları için önce önbellekten hızlı aç, arka planda güncelle
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const networkFetch = fetch(event.request)
