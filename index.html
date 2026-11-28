@@ -3,38 +3,68 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b1120" />
+  <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Kitaplığım - Kişisel Kitap Arşivi</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f6fa;
+      --bg: #eef1f8;
       --surface: #ffffff;
-      --surface-soft: #f8fafc;
-      --primary: #0b1120;
-      --accent: #4f46e5;
-      --accent-hover: #4338ca;
+      --surface-soft: #f5f7fc;
+      --primary: #1e1b4b;
+      --accent: #6366f1;
+      --accent-2: #ec4899;
       --accent-soft: #eef2ff;
-      --emerald: #059669;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
       --emerald-soft: #ecfdf5;
-      --amber: #d97706;
+      --amber: #f59e0b;
       --amber-soft: #fffbeb;
-      --sky: #0284c7;
+      --sky: #0ea5e9;
       --sky-soft: #f0f9ff;
-      --danger: #e11d48;
+      --danger: #f43f5e;
       --danger-soft: #fff1f2;
       --text: #0f172a;
       --text-secondary: #475569;
       --text-muted: #94a3b8;
-      --border: #e2e8f0;
+      --border: rgba(203, 213, 225, 0.7);
+      --radius-xl: 24px;
       --radius-lg: 20px;
       --radius-md: 14px;
       --radius-sm: 10px;
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --shadow-card: 0 12px 28px -8px rgba(30, 27, 75, 0.09), 0 4px 10px -3px rgba(30, 27, 75, 0.04);
+      --nav-bg: rgba(255, 255, 255, 0.92);
+    }
+
+    body.dark {
+      --bg: #090d16;
+      --surface: #131a2a;
+      --surface-soft: #1b2438;
+      --primary: #312e81;
+      --accent: #818cf8;
+      --accent-2: #f472b6;
+      --accent-soft: rgba(129, 140, 248, 0.16);
+      --emerald: #34d399;
+      --emerald-dark: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.15);
+      --amber: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --sky: #38bdf8;
+      --sky-soft: rgba(14, 165, 233, 0.15);
+      --danger: #fb7185;
+      --danger-soft: rgba(244, 63, 94, 0.15);
+      --text: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border: rgba(51, 65, 85, 0.7);
+      --shadow-card: 0 14px 30px -8px rgba(0, 0, 0, 0.45);
+      --nav-bg: rgba(19, 26, 42, 0.92);
     }
 
     * {
@@ -45,35 +75,40 @@
     }
 
     body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 94px;
+      padding-bottom: 98px;
       min-height: 100vh;
       line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
-    /* Modern Glass Header */
+    /* Vibrant Mesh Hero Header */
     header {
-      background: rgba(11, 17, 32, 0.94);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background:
+        radial-gradient(circle at 85% 15%, rgba(236, 72, 153, 0.42) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(14, 165, 233, 0.35) 0%, transparent 50%),
+        linear-gradient(135deg, #1e1b4b 0%, #312e81 52%, #1e293b 100%);
       color: #fff;
-      padding: 16px 18px 18px;
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 18px 16px 24px;
+      border-radius: 0 0 28px 28px;
+      box-shadow: 0 12px 30px -10px rgba(30, 27, 75, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
     }
 
     .header-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      max-width: 720px;
-      margin: 0 auto;
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
     .brand {
@@ -83,57 +118,92 @@
     }
 
     .brand img {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
     }
 
     .brand h1 {
-      font-size: 1.18rem;
+      font-size: 1.24rem;
       font-weight: 800;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
     }
 
     .brand p {
       font-size: 0.74rem;
-      color: #94a3b8;
+      color: #c7d2fe;
     }
 
     .header-actions {
       display: flex;
-      gap: 8px;
+      align-items: center;
+      gap: 7px;
     }
 
-    .btn-header {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #f8fafc;
-      padding: 8px 13px;
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      padding: 8px 12px;
       border-radius: 12px;
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 0.78rem;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: background 0.15s;
+      gap: 5px;
+      transition: transform 0.15s, background 0.15s;
     }
 
-    .btn-header:active {
-      background: rgba(255, 255, 255, 0.2);
+    .btn-glass:active {
+      transform: scale(0.96);
+      background: rgba(255, 255, 255, 0.24);
     }
 
-    .btn-header.install-btn {
-      background: var(--emerald);
-      border-color: #10b981;
+    .btn-glass.install-btn {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: rgba(255, 255, 255, 0.35);
       display: none;
+    }
+
+    /* Hero Mini Bento Strip */
+    .hero-bento {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+
+    .bento-pill {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bento-num {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .bento-lbl {
+      font-size: 0.7rem;
+      color: #c7d2fe;
+      font-weight: 500;
+      margin-top: 2px;
     }
 
     main {
       max-width: 720px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 16px 15px;
     }
 
     .view {
@@ -142,20 +212,19 @@
 
     .view.active {
       display: block;
-      animation: fadeSlide 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: fadeSlide 0.24s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Search & Segmented Chips */
+    /* Search & Filter Chips */
     .search-box {
-      position: relative;
       display: flex;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
 
     .input {
@@ -163,16 +232,18 @@
       padding: 12px 15px;
       border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
-      font-size: 0.94rem;
+      font-family: inherit;
+      font-size: 0.92rem;
       background: var(--surface);
       color: var(--text);
       outline: none;
       transition: border-color 0.18s, box-shadow 0.18s;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
     }
 
     .input:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16);
     }
 
     .chips {
@@ -191,67 +262,122 @@
     .chip {
       padding: 8px 15px;
       border-radius: 999px;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       background: var(--surface);
       color: var(--text-secondary);
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
       transition: all 0.18s;
-      box-shadow: var(--shadow-sm);
     }
 
     .chip.active {
-      background: var(--primary);
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
       color: #fff;
-      border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(11, 17, 32, 0.18);
+      border-color: transparent;
+      box-shadow: 0 6px 16px -4px rgba(79, 70, 229, 0.45);
     }
 
-    /* Modern Book Card */
+    /* Rich Editorial Book Card */
     .card {
       background: var(--surface);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-xl);
       padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow-md);
-      border: 1px solid rgba(226, 232, 240, 0.85);
+      margin-bottom: 15px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
     }
 
     .book-card {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 13px;
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.15s ease;
     }
 
     .book-card:active {
-      transform: scale(0.992);
+      transform: scale(0.99);
+    }
+
+    .book-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 16px;
+      bottom: 16px;
+      width: 4px;
+      border-radius: 0 4px 4px 0;
+      background: var(--accent);
+    }
+
+    .book-card.status-card-read::before {
+      background: var(--emerald);
+    }
+
+    .book-card.status-card-reading::before {
+      background: linear-gradient(180deg, #f59e0b, #ec4899);
     }
 
     .book-card-main {
       display: flex;
-      gap: 14px;
+      gap: 15px;
+      padding-left: 4px;
     }
 
-    .book-cover {
-      width: 72px;
-      height: 106px;
-      border-radius: 12px;
-      object-fit: cover;
+    /* Realistic 3D-styled Book Cover */
+    .book-cover-wrap {
+      position: relative;
+      width: 76px;
+      height: 112px;
+      border-radius: 6px 12px 12px 6px;
       flex-shrink: 0;
-      background: linear-gradient(145deg, #1e1b4b, #4f46e5);
+      overflow: hidden;
+      box-shadow:
+        -3px 0 0 rgba(255, 255, 255, 0.25) inset,
+        4px 8px 16px rgba(15, 23, 42, 0.18);
+    }
+
+    .book-cover-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(255,255,255,0.28) 0%, rgba(0,0,0,0.18) 7%, rgba(255,255,255,0.08) 12%, transparent 25%);
+      pointer-events: none;
+    }
+
+    .book-cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .book-cover-art {
+      width: 100%;
+      height: 100%;
       color: #fff;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 8px;
-      font-size: 0.72rem;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 9px;
+      font-family: "Lora", Georgia, serif;
+      font-size: 0.74rem;
       font-weight: 700;
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14);
+      line-height: 1.25;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+    }
+
+    .book-cover-art span.spine-author {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.6rem;
+      font-weight: 600;
+      opacity: 0.85;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
     .book-info {
@@ -260,10 +386,10 @@
     }
 
     .book-title {
-      font-size: 1.03rem;
+      font-family: "Lora", Georgia, serif;
+      font-size: 1.06rem;
       font-weight: 700;
       color: var(--text);
-      letter-spacing: -0.015em;
       margin-bottom: 2px;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -272,22 +398,22 @@
     }
 
     .book-author {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-secondary);
-      font-weight: 500;
+      font-weight: 600;
       margin-bottom: 8px;
     }
 
     .meta-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
       margin-bottom: 10px;
     }
 
     .badge {
-      font-size: 0.72rem;
-      font-weight: 600;
+      font-size: 0.71rem;
+      font-weight: 700;
       padding: 3px 9px;
       border-radius: 8px;
       background: var(--surface-soft);
@@ -295,46 +421,48 @@
       border: 1px solid var(--border);
     }
 
-    .badge.status-reading { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
-    .badge.status-read { background: var(--emerald-soft); color: var(--emerald); border-color: #a7f3d0; }
-    .badge.status-want { background: var(--sky-soft); color: var(--sky); border-color: #bae6fd; }
+    .badge.status-reading { background: var(--amber-soft); color: #d97706; border-color: rgba(245, 158, 11, 0.35); }
+    .badge.status-read { background: var(--emerald-soft); color: var(--emerald-dark); border-color: rgba(16, 185, 129, 0.35); }
+    .badge.status-want { background: var(--sky-soft); color: var(--sky); border-color: rgba(14, 165, 233, 0.35); }
 
     .progress-bar {
       width: 100%;
-      height: 7px;
-      background: #e2e8f0;
+      height: 8px;
+      background: var(--surface-soft);
       border-radius: 999px;
       overflow: hidden;
+      border: 1px solid var(--border);
     }
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--accent), #06b6d4);
+      background: linear-gradient(90deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
       border-radius: 999px;
-      transition: width 0.3s ease;
+      transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .progress-fill.done {
-      background: linear-gradient(90deg, var(--emerald), #10b981);
+      background: linear-gradient(90deg, #10b981 0%, #06b6d4 100%);
     }
 
     .progress-text {
       display: flex;
       justify-content: space-between;
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-size: 0.74rem;
+      font-weight: 700;
       color: var(--text-secondary);
       margin-top: 5px;
     }
 
-    /* Card Action Bar (Bitirdim + Sayfa Ekle) */
+    /* Card Bottom Bar (Bitirdim + Stepper) */
     .card-footer-actions {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
+      padding-top: 11px;
+      padding-left: 4px;
+      border-top: 1px dashed var(--border);
     }
 
     .page-steppers {
@@ -344,9 +472,9 @@
 
     .btn-mini {
       padding: 7px 11px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-soft);
       color: var(--text);
@@ -361,29 +489,30 @@
     }
 
     .btn-finish {
-      padding: 7px 14px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      border-radius: var(--radius-sm);
-      border: 1px solid #a7f3d0;
-      background: var(--emerald-soft);
-      color: var(--emerald);
+      padding: 8px 15px;
+      font-size: 0.79rem;
+      font-weight: 800;
+      border-radius: 11px;
+      border: none;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #fff;
+      box-shadow: 0 6px 14px -4px rgba(16, 185, 129, 0.55);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
       margin-left: auto;
-      transition: all 0.15s;
+      transition: transform 0.15s;
     }
 
     .btn-finish:active {
-      background: var(--emerald);
-      color: #fff;
+      transform: scale(0.95);
     }
 
     .completed-summary {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--emerald-dark);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -395,14 +524,15 @@
       padding: 12px 18px;
       border-radius: var(--radius-md);
       border: none;
+      font-family: inherit;
       font-size: 0.92rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: opacity 0.15s, transform 0.12s;
+      transition: transform 0.12s;
     }
 
     .btn:active {
@@ -410,17 +540,19 @@
     }
 
     .btn-primary {
-      background: var(--accent);
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
       color: #fff;
+      box-shadow: 0 6px 16px -4px rgba(79, 70, 229, 0.45);
     }
 
     .btn-emerald {
-      background: var(--emerald);
+      background: linear-gradient(135deg, #10b981, #059669);
       color: #fff;
+      box-shadow: 0 8px 18px -4px rgba(16, 185, 129, 0.5);
     }
 
     .btn-dark {
-      background: var(--primary);
+      background: #1e1b4b;
       color: #fff;
     }
 
@@ -439,54 +571,93 @@
       width: 100%;
     }
 
-    /* Interactive Star Picker */
+    /* Interactive Star Picker & Mood Tags in Finish Modal */
     .star-picker {
       display: flex;
       gap: 8px;
       justify-content: center;
-      padding: 10px 0 4px;
+      padding: 8px 0 4px;
     }
 
     .star-btn {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
       border: 1.5px solid var(--border);
       background: var(--surface-soft);
-      font-size: 1.45rem;
-      color: #cbd5e1;
+      font-size: 1.5rem;
+      color: var(--text-muted);
       cursor: pointer;
-      transition: all 0.15s;
+      transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .star-btn.active {
-      background: var(--amber-soft);
-      border-color: #fbbf24;
-      color: #f59e0b;
-      transform: scale(1.06);
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border-color: #f59e0b;
+      color: #d97706;
+      transform: translateY(-2px) scale(1.06);
+      box-shadow: 0 6px 14px -4px rgba(245, 158, 11, 0.45);
+    }
+
+    .rating-caption {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--amber);
+      min-height: 18px;
+      margin-top: 4px;
+    }
+
+    .mood-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .mood-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .mood-chip:active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
     }
 
     /* Floating Action Button */
     .fab {
       position: fixed;
       right: 18px;
-      bottom: 88px;
-      width: 56px;
-      height: 56px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, var(--accent), #6366f1);
+      bottom: 92px;
+      width: 58px;
+      height: 58px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
       color: #fff;
       border: none;
-      font-size: 1.75rem;
-      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.38);
+      font-size: 1.8rem;
+      box-shadow: 0 12px 26px -4px rgba(236, 72, 153, 0.48);
       cursor: pointer;
       z-index: 25;
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: transform 0.15s;
+    }
+
+    .fab:active {
+      transform: scale(0.93);
     }
 
     /* Bottom Navigation */
@@ -495,9 +666,9 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
@@ -509,8 +680,9 @@
       background: none;
       border: none;
       color: var(--text-muted);
+      font-family: inherit;
       font-size: 0.72rem;
-      font-weight: 600;
+      font-weight: 700;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -533,8 +705,8 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(11, 17, 32, 0.58);
-      backdrop-filter: blur(3px);
+      background: rgba(9, 13, 22, 0.65);
+      backdrop-filter: blur(4px);
       z-index: 50;
       display: none;
       align-items: flex-end;
@@ -550,21 +722,23 @@
       width: 100%;
       max-width: 720px;
       max-height: 92vh;
-      border-radius: 26px 26px 0 0;
+      border-radius: 28px 28px 0 0;
       padding: 20px 18px 30px;
       overflow-y: auto;
       animation: sheetUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      border-top: 1px solid var(--border);
     }
 
     @keyframes sheetUp {
-      from { transform: translateY(40px); opacity: 0; }
+      from { transform: translateY(45px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
     }
 
     .modal-handle {
-      width: 38px;
+      width: 40px;
       height: 4px;
-      background: #cbd5e1;
+      background: var(--text-muted);
+      opacity: 0.4;
       border-radius: 999px;
       margin: -6px auto 14px;
     }
@@ -581,7 +755,6 @@
     .modal-title {
       font-size: 1.08rem;
       font-weight: 800;
-      letter-spacing: -0.015em;
     }
 
     .close-btn {
@@ -602,7 +775,7 @@
     .form-group label {
       display: block;
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-secondary);
       margin-bottom: 5px;
     }
@@ -618,7 +791,7 @@
       min-height: 84px;
     }
 
-    /* Stats */
+    /* Colorful Stats Cards */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -627,24 +800,26 @@
     }
 
     .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px 10px;
+      border-radius: 20px;
+      padding: 15px 10px;
       text-align: center;
-      box-shadow: var(--shadow-sm);
+      color: #fff;
+      box-shadow: var(--shadow-card);
     }
 
+    .stat-box.c1 { background: linear-gradient(135deg, #4f46e5, #6366f1); }
+    .stat-box.c2 { background: linear-gradient(135deg, #059669, #10b981); }
+    .stat-box.c3 { background: linear-gradient(135deg, #d97706, #f59e0b); }
+
     .stat-val {
-      font-size: 1.4rem;
+      font-size: 1.42rem;
       font-weight: 800;
-      color: var(--accent);
     }
 
     .stat-lbl {
-      font-size: 0.74rem;
-      color: var(--text-secondary);
-      font-weight: 500;
+      font-size: 0.72rem;
+      opacity: 0.9;
+      font-weight: 600;
       margin-top: 2px;
     }
 
@@ -660,6 +835,18 @@
       border-bottom: none;
     }
 
+    .quote-card {
+      border-left: 4px solid var(--accent-2);
+    }
+
+    .quote-text {
+      font-family: "Lora", Georgia, serif;
+      font-size: 0.96rem;
+      font-style: italic;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
     .empty-state {
       text-align: center;
       padding: 40px 18px;
@@ -670,22 +857,22 @@
       text-align: center;
       padding: 28px;
       color: var(--accent);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .toast {
       position: fixed;
-      top: 78px;
+      top: 22px;
       left: 50%;
       transform: translateX(-50%);
-      background: var(--primary);
+      background: linear-gradient(135deg, #1e1b4b, #4f46e5);
       color: #fff;
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 0.84rem;
-      font-weight: 600;
+      font-weight: 700;
       z-index: 100;
-      box-shadow: 0 8px 24px rgba(11, 17, 32, 0.25);
+      box-shadow: 0 10px 25px rgba(30, 27, 75, 0.35);
       display: none;
       white-space: nowrap;
     }
@@ -694,17 +881,35 @@
 <body>
 
   <header>
-    <div class="header-top">
-      <div class="brand">
-        <img src="./icon.svg" alt="Logo" />
-        <div>
-          <h1>Kitaplığım</h1>
-          <p>Kişisel Okuma &amp; Baskı Arşivi</p>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <img src="./icon.svg" alt="Logo" />
+          <div>
+            <h1>Kitaplığım</h1>
+            <p>Kişisel Okuma &amp; Baskı Arşivi</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="btn-glass" id="themeToggleBtn" onclick="toggleDarkMode()" title="Tema Değiştir">🌙</button>
+          <button id="installPwaBtn" class="btn-glass install-btn" onclick="installPWA()">Kur</button>
+          <button class="btn-glass" onclick="switchTab('search')">+ Kitap Ara</button>
         </div>
       </div>
-      <div class="header-actions">
-        <button id="installPwaBtn" class="btn-header install-btn" onclick="installPWA()">Uygulamayı Kur</button>
-        <button class="btn-header" onclick="switchTab('search')">+ İnternetten Ara</button>
+
+      <div class="hero-bento">
+        <div class="bento-pill">
+          <span class="bento-num" id="heroReadCount">0</span>
+          <span class="bento-lbl">Bitirilen Kitap</span>
+        </div>
+        <div class="bento-pill">
+          <span class="bento-num" id="heroReadingCount">0</span>
+          <span class="bento-lbl">Şu An Okunan</span>
+        </div>
+        <div class="bento-pill">
+          <span class="bento-num" id="heroPageCount">0</span>
+          <span class="bento-lbl">Toplam Sayfa</span>
+        </div>
       </div>
     </div>
   </header>
@@ -731,7 +936,7 @@
     <!-- 2. İNTERNETTEN KİTAP & BASKI ARAMA SEKMESİ -->
     <section id="view-search" class="view">
       <div class="card">
-        <h3 style="font-size:1rem; font-weight:700; margin-bottom:4px;">İnternetten Kitap ve Baskı Çek</h3>
+        <h3 style="font-size:1rem; font-weight:800; margin-bottom:4px;">İnternetten Kitap ve Baskı Çek</h3>
         <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:12px;">
           Kitap adı, yazar veya ISBN aratın; esere tıkladığınızda farklı yayınevi ve baskıları listelenir.
         </p>
@@ -759,15 +964,15 @@
     <!-- 4. İSTATİSTİKLER & YEDEKLEME SEKMESİ -->
     <section id="view-stats" class="view">
       <div class="stats-grid">
-        <div class="stat-box">
+        <div class="stat-box c1">
           <div class="stat-val" id="statReadBooks">0</div>
           <div class="stat-lbl">Okunan Kitap</div>
         </div>
-        <div class="stat-box">
+        <div class="stat-box c2">
           <div class="stat-val" id="statTotalPages">0</div>
           <div class="stat-lbl">Okunan Sayfa</div>
         </div>
-        <div class="stat-box">
+        <div class="stat-box c3">
           <div class="stat-val" id="statAvgRating">0.0</div>
           <div class="stat-lbl">Ortalama Puan</div>
         </div>
@@ -815,22 +1020,1020 @@
 
   <nav class="bottom-nav">
     <button class="nav-item active" data-tab="library" onclick="switchTab('library')">
-      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+      <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
       <span>Kitaplığım</span>
     </button>
     <button class="nav-item" data-tab="search" onclick="switchTab('search')">
-      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+      <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
       <span>İnternetten Ara</span>
     </button>
     <button class="nav-item" data-tab="quotes" onclick="switchTab('quotes')">
-      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h6m-6 8l-4 2V6a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2H7z"/></svg>
+      <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h6m-6 8l-4 2V6a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2H7z"/></svg>
       <span>Alıntılar</span>
     </button>
     <button class="nav-item" data-tab="stats" onclick="switchTab('stats')">
-      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+      <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
       <span>İstatistik</span>
     </button>
   </nav>
 
   <!-- MODAL: KİTABI BİTİRME & DEĞERLENDİRME MENÜSÜ -->
   <div id="finishModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('finishModal')">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <div class="modal-title">Kitabı Tamamla &amp; Değerlendir</div>
+        <button class="close-btn" onclick="closeModal('finishModal')">✕</button>
+      </div>
+
+      <form onsubmit="submitFinishBook(event)">
+        <input type="hidden" id="finBookId" />
+
+        <div style="background:linear-gradient(135deg, rgba(16,185,129,0.14), rgba(99,102,241,0.12)); border:1px solid rgba(16,185,129,0.35); padding:13px 15px; border-radius:16px; margin-bottom:14px;">
+          <div style="font-size:0.72rem; font-weight:800; color:var(--emerald-dark); text-transform:uppercase; letter-spacing:0.05em;">Tamamlanan Eser</div>
+          <div id="finBookTitle" style="font-family:'Lora',serif; font-size:1.08rem; font-weight:700; color:var(--text); margin-top:2px;"></div>
+          <div id="finBookAuthor" style="font-size:0.82rem; color:var(--text-secondary); font-weight:600;"></div>
+        </div>
+
+        <div class="form-group">
+          <label style="text-align:center;">Bu Kitaba Puanınız</label>
+          <div class="star-picker" id="finStarPicker">
+            <button type="button" class="star-btn" data-val="1" onclick="setFinishRating(1)">★</button>
+            <button type="button" class="star-btn" data-val="2" onclick="setFinishRating(2)">★</button>
+            <button type="button" class="star-btn" data-val="3" onclick="setFinishRating(3)">★</button>
+            <button type="button" class="star-btn" data-val="4" onclick="setFinishRating(4)">★</button>
+            <button type="button" class="star-btn" data-val="5" onclick="setFinishRating(5)">★</button>
+          </div>
+          <div class="rating-caption" id="finRatingCaption">Yıldızlara dokunarak puanlayın</div>
+          <input type="hidden" id="finRatingVal" value="0" />
+        </div>
+
+        <div class="form-group">
+          <label>Bitiş Tarihi</label>
+          <input type="date" id="finEndDate" class="input" required />
+        </div>
+
+        <div class="form-group">
+          <label>Hızlı Etiket Ekle</label>
+          <div class="mood-tags">
+            <button type="button" class="mood-chip" onclick="appendMoodTag('Sürükleyici')">#Sürükleyici</button>
+            <button type="button" class="mood-chip" onclick="appendMoodTag('Düşündürücü')">#Düşündürücü</button>
+            <button type="button" class="mood-chip" onclick="appendMoodTag('Başucu Kitabı')">#BaşucuKitabı</button>
+            <button type="button" class="mood-chip" onclick="appendMoodTag('Akıcı Dil')">#AkıcıDil</button>
+            <button type="button" class="mood-chip" onclick="appendMoodTag('Derin Analiz')">#DerinAnaliz</button>
+          </div>
+          <label>Kitaba Dair Düşüncelerim &amp; Değerlendirmem</label>
+          <textarea id="finNotes" class="input" placeholder="Kitap size ne hissettirdi? Öne çıkan temalar, karakterler veya eleştirileriniz..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Aklınızda Kalan Bir Alıntı (İsteğe Bağlı)</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="finQuoteText" class="input" placeholder="Unutulmaz bir cümle ekleyin..." />
+            <input type="text" id="finQuotePage" class="input" style="width:76px;" placeholder="Syf" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-emerald btn-block">✓ Okundu Olarak İşaretle ve Kaydet</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: BASKI SEÇİCİ -->
+  <div id="editionsModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('editionsModal')">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <div class="modal-title" id="editionsModalTitle">Baskı Seçin</div>
+        <button class="close-btn" onclick="closeModal('editionsModal')">✕</button>
+      </div>
+      <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:12px;">
+        Elinizdeki yayınevi ve baskıyı seçerek tüm teknik bilgileri otomatik doldurun:
+      </p>
+      <div id="editionsList"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: KİTAP EKLE / DÜZENLE -->
+  <div id="bookFormModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('bookFormModal')">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <div class="modal-title" id="formModalTitle">Yeni Kitap Ekle</div>
+        <button class="close-btn" onclick="closeModal('bookFormModal')">✕</button>
+      </div>
+
+      <form id="bookForm" onsubmit="saveBook(event)">
+        <input type="hidden" id="editBookId" />
+
+        <div class="form-group">
+          <label>Kitap Adı *</label>
+          <input type="text" id="fTitle" class="input" required placeholder="Örn: Kürk Mantolu Madonna" />
+        </div>
+
+        <div class="form-group">
+          <label>Yazar *</label>
+          <input type="text" id="fAuthor" class="input" required placeholder="Örn: Sabahattin Ali" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Yayınevi (Baskı)</label>
+            <input type="text" id="fPublisher" class="input" placeholder="Örn: Yapı Kredi Yayınları" />
+          </div>
+          <div class="form-group">
+            <label>Basım Yılı</label>
+            <input type="text" id="fYear" class="input" placeholder="Örn: 2023" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>ISBN</label>
+            <input type="text" id="fIsbn" class="input" placeholder="978..." />
+          </div>
+          <div class="form-group">
+            <label>Kategori / Tür</label>
+            <input type="text" id="fCategory" class="input" placeholder="Roman, Psikoloji, Tarih..." />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Okuma Durumu</label>
+            <select id="fStatus" class="input" onchange="handleStatusChange()">
+              <option value="reading">Okunuyor</option>
+              <option value="read">Okundu</option>
+              <option value="want">Okunacak</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Puanım (1 - 5)</label>
+            <select id="fRating" class="input">
+              <option value="0">Puansız</option>
+              <option value="5">★★★★★ (5)</option>
+              <option value="4">★★★★☆ (4)</option>
+              <option value="3">★★★☆☆ (3)</option>
+              <option value="2">★★☆☆☆ (2)</option>
+              <option value="1">★☆☆☆☆ (1)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Toplam Sayfa</label>
+            <input type="number" id="fTotalPages" class="input" min="1" value="200" />
+          </div>
+          <div class="form-group">
+            <label>Okunan Sayfa</label>
+            <input type="number" id="fCurrentPage" class="input" min="0" value="0" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Başlangıç Tarihi</label>
+            <input type="date" id="fStartDate" class="input" />
+          </div>
+          <div class="form-group">
+            <label>Bitiş Tarihi</label>
+            <input type="date" id="fEndDate" class="input" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Kapak Görseli URL (İsteğe Bağlı)</label>
+          <input type="url" id="fCover" class="input" placeholder="https://..." />
+        </div>
+
+        <div class="form-group">
+          <label>Kişisel Notlarım / Değerlendirmem</label>
+          <textarea id="fNotes" class="input" placeholder="Kitap hakkındaki düşünceleriniz..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Kitabı Arşive Kaydet</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: KİTAP DETAY & ALINTI EKLEME -->
+  <div id="detailModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('detailModal')">
+    <div class="modal" id="detailModalContent"></div>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // Dark Mode Yönetimi
+    const THEME_KEY = 'kitapligim_theme_v1';
+    function applySavedTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'dark') {
+        document.body.classList.add('dark');
+        document.getElementById('themeToggleBtn').textContent = '☀️';
+      }
+    }
+    function toggleDarkMode() {
+      const isDark = document.body.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      document.getElementById('themeToggleBtn').textContent = isDark ? '☀️' : '🌙';
+    }
+    applySavedTheme();
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installPwaBtn').style.display = 'inline-flex';
+    });
+
+    async function installPWA() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        document.getElementById('installPwaBtn').style.display = 'none';
+      }
+      deferredPrompt = null;
+    }
+
+    const STORAGE_KEY = 'kitapligim_archive_v1';
+    const GOAL_KEY = 'kitapligim_goal_v1';
+    let books = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    let yearlyGoal = parseInt(localStorage.getItem(GOAL_KEY) || '24', 10);
+    let currentFilter = 'all';
+
+    // Kitap başlığına göre renkli editoryal kapak paleti üretici
+    const COVER_PALETTES = [
+      'linear-gradient(145deg, #4f46e5 0%, #9333ea 100%)',
+      'linear-gradient(145deg, #0d9488 0%, #0284c7 100%)',
+      'linear-gradient(145deg, #e11d48 0%, #f59e0b 100%)',
+      'linear-gradient(145deg, #1e293b 0%, #4338ca 100%)',
+      'linear-gradient(145deg, #059669 0%, #10b981 100%)',
+      'linear-gradient(145deg, #7c2d12 0%, #ea580c 100%)'
+    ];
+
+    function getBookGradient(title) {
+      let hash = 0;
+      const s = title || 'Kitap';
+      for (let i = 0; i < s.length; i++) hash = s.charCodeAt(i) + ((hash << 5) - hash);
+      return COVER_PALETTES[Math.abs(hash) % COVER_PALETTES.length];
+    }
+
+    function renderBookCover(b, customStyle = '') {
+      const grad = getBookGradient(b.title);
+      const shortAuthor = (b.author || '').split(' ').slice(-1)[0];
+      if (b.cover) {
+        return `
+          <div class="book-cover-wrap" style="${customStyle}">
+            <img src="${escapeHtml(b.cover)}" class="book-cover-img" alt="Kapak" onerror="this.parentElement.innerHTML='<div class=\\'book-cover-art\\' style=\\'background:${grad}\\'><span>${escapeHtml((b.title || '').slice(0, 30))}</span><span class=\\'spine-author\\'>${escapeHtml(shortAuthor)}</span></div>'" />
+          </div>
+        `;
+      }
+      return `
+        <div class="book-cover-wrap" style="${customStyle}">
+          <div class="book-cover-art" style="background:${grad};">
+            <span>${escapeHtml((b.title || '').slice(0, 32))}</span>
+            <span class="spine-author">${escapeHtml(shortAuthor)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveStorage() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(books));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2500);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + tab).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(n => {
+        n.classList.toggle('active', n.dataset.tab === tab);
+      });
+      if (tab === 'library') renderLibrary();
+      if (tab === 'quotes') renderAllQuotes();
+      if (tab === 'stats') renderStats();
+      if (tab === 'search') document.getElementById('onlineQueryInput').focus();
+    }
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll('#statusChips .chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderLibrary();
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function updateHeroBento() {
+      const readCount = books.filter(b => b.status === 'read').length;
+      const readingCount = books.filter(b => b.status === 'reading').length;
+      const totalPages = books.reduce((sum, b) => sum + parseInt(b.currentPage || 0, 10), 0);
+
+      document.getElementById('heroReadCount').textContent = readCount;
+      document.getElementById('heroReadingCount').textContent = readingCount;
+      document.getElementById('heroPageCount').textContent = totalPages.toLocaleString('tr-TR');
+    }
+
+    // Ana Ekran Kitap Listesi
+    function renderLibrary() {
+      updateHeroBento();
+      const q = document.getElementById('localSearchInput').value.trim().toLowerCase();
+
+      document.getElementById('cnt-all').textContent = books.length;
+      document.getElementById('cnt-reading').textContent = books.filter(b => b.status === 'reading').length;
+      document.getElementById('cnt-read').textContent = books.filter(b => b.status === 'read').length;
+      document.getElementById('cnt-want').textContent = books.filter(b => b.status === 'want').length;
+
+      const filtered = books.filter(b => {
+        const matchStatus = currentFilter === 'all' || b.status === currentFilter;
+        const matchQuery = !q ||
+          (b.title && b.title.toLowerCase().includes(q)) ||
+          (b.author && b.author.toLowerCase().includes(q)) ||
+          (b.publisher && b.publisher.toLowerCase().includes(q)) ||
+          (b.isbn && b.isbn.toLowerCase().includes(q));
+        return matchStatus && matchQuery;
+      });
+
+      const container = document.getElementById('libraryList');
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p style="font-weight:700; margin-bottom:6px;">Arşivde gösterilecek kitap bulunamadı.</p>
+            <p style="font-size:0.84rem; margin-bottom:14px;">İnternetten kitap aratıp baskısını seçebilir veya sağ alttaki + butonundan manuel ekleyebilirsiniz.</p>
+            <button class="btn btn-primary" onclick="switchTab('search')">İnternetten Kitap Ara</button>
+          </div>
+        `;
+        return;
+      }
+
+      const statusLabels = { reading: 'Okunuyor', read: 'Okundu', want: 'Okunacak' };
+
+      container.innerHTML = filtered.map(b => {
+        const total = Math.max(1, parseInt(b.totalPages || 1, 10));
+        const curr = Math.min(total, Math.max(0, parseInt(b.currentPage || 0, 10)));
+        const pct = Math.round((curr / total) * 100);
+        const stars = b.rating > 0 ? '★'.repeat(b.rating) : '';
+        const isDone = b.status === 'read';
+
+        const footerHtml = isDone
+          ? `
+            <div class="card-footer-actions" onclick="event.stopPropagation()">
+              <div class="completed-summary">
+                <span>${b.endDate ? `✓ ${escapeHtml(b.endDate)} tarihinde bitti` : '✓ Tamamlandı'}</span>
+                <button class="btn-mini" onclick="openFinishModal('${b.id}')">Değerlendirmeyi Düzenle</button>
+              </div>
+            </div>
+          `
+          : `
+            <div class="card-footer-actions" onclick="event.stopPropagation()">
+              ${b.status === 'reading' ? `
+                <div class="page-steppers">
+                  <button class="btn-mini" onclick="advancePages('${b.id}', 10)">+10 Syf</button>
+                  <button class="btn-mini" onclick="advancePages('${b.id}', 25)">+25 Syf</button>
+                </div>
+              ` : `<span></span>`}
+              <button class="btn-finish" onclick="openFinishModal('${b.id}')">✓ Bitirdim</button>
+            </div>
+          `;
+
+        return `
+          <div class="card book-card status-card-${b.status}" onclick="openDetail('${b.id}')">
+            <div class="book-card-main">
+              ${renderBookCover(b)}
+              <div class="book-info">
+                <div class="book-title">${escapeHtml(b.title)}</div>
+                <div class="book-author">${escapeHtml(b.author)}</div>
+                <div class="meta-tags">
+                  <span class="badge status-${b.status}">${statusLabels[b.status] || 'Okunacak'}</span>
+                  ${b.publisher ? `<span class="badge">${escapeHtml(b.publisher)}</span>` : ''}
+                  ${b.year ? `<span class="badge">${escapeHtml(b.year)}</span>` : ''}
+                  ${stars ? `<span class="badge" style="color:#d97706; background:var(--amber-soft); border-color:rgba(245,158,11,0.4);">${stars}</span>` : ''}
+                </div>
+                <div>
+                  <div class="progress-bar">
+                    <div class="progress-fill ${isDone ? 'done' : ''}" style="width:${pct}%"></div>
+                  </div>
+                  <div class="progress-text">
+                    <span>${curr} / ${total} sayfa</span>
+                    <span>%${pct}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            ${footerHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function advancePages(id, delta) {
+      const book = books.find(b => b.id === id);
+      if (!book) return;
+      const total = parseInt(book.totalPages || 1, 10);
+      book.currentPage = Math.min(total, (parseInt(book.currentPage || 0, 10) + delta));
+      saveStorage();
+      renderLibrary();
+
+      if (book.currentPage >= total) {
+        openFinishModal(id);
+      } else {
+        showToast(`+${delta} sayfa eklendi (${book.currentPage}/${total})`);
+      }
+    }
+
+    // HIZLI BİTİRME & DEĞERLENDİRME MODALI
+    const RATING_LABELS = [
+      'Yıldızlara dokunarak puanlayın',
+      '1/5 — Beklentimin altında kaldı',
+      '2/5 — İdare eder, yer yer zorladı',
+      '3/5 — Güzel, keyifli bir okumaydı',
+      '4/5 — Çok beğendim, kesinlikle öneririm',
+      '5/5 — Başyapıt! Unutulmaz bir eser'
+    ];
+
+    function openFinishModal(id) {
+      const b = books.find(x => x.id === id);
+      if (!b) return;
+
+      document.getElementById('finBookId').value = b.id;
+      document.getElementById('finBookTitle').textContent = b.title;
+      document.getElementById('finBookAuthor').textContent = b.author + (b.publisher ? ` • ${b.publisher}` : '');
+      document.getElementById('finEndDate').value = b.endDate || new Date().toISOString().slice(0, 10);
+      document.getElementById('finNotes').value = b.notes || '';
+      document.getElementById('finQuoteText').value = '';
+      document.getElementById('finQuotePage').value = '';
+      setFinishRating(b.rating || 0);
+
+      openModal('finishModal');
+    }
+
+    function setFinishRating(val) {
+      document.getElementById('finRatingVal').value = val;
+      document.getElementById('finRatingCaption').textContent = RATING_LABELS[val] || '';
+      document.querySelectorAll('#finStarPicker .star-btn').forEach(btn => {
+        const starVal = parseInt(btn.dataset.val, 10);
+        btn.classList.toggle('active', starVal <= val);
+      });
+    }
+
+    function appendMoodTag(tag) {
+      const ta = document.getElementById('finNotes');
+      const token = `#${tag.replace(/\s+/g, '')}`;
+      if (!ta.value.includes(token)) {
+        ta.value = ta.value ? `${ta.value.trim()} ${token}` : `${token} `;
+      }
+      ta.focus();
+    }
+
+    function submitFinishBook(e) {
+      e.preventDefault();
+      const id = document.getElementById('finBookId').value;
+      const b = books.find(x => x.id === id);
+      if (!b) return;
+
+      b.status = 'read';
+      b.currentPage = parseInt(b.totalPages || b.currentPage || 1, 10);
+      b.rating = parseInt(document.getElementById('finRatingVal').value || 0, 10);
+      b.endDate = document.getElementById('finEndDate').value;
+      b.notes = document.getElementById('finNotes').value.trim();
+
+      const qText = document.getElementById('finQuoteText').value.trim();
+      const qPage = document.getElementById('finQuotePage').value.trim();
+      if (qText) {
+        b.quotes = b.quotes || [];
+        b.quotes.unshift({ text: qText, page: qPage, date: b.endDate });
+      }
+
+      saveStorage();
+      closeModal('finishModal');
+      renderLibrary();
+      showToast('Tebrikler! Kitap okundu olarak arşivlendi.');
+    }
+
+    // İnternetten Kitap ve Baskı Çekme
+    async function searchOnlineBooks() {
+      const q = document.getElementById('onlineQueryInput').value.trim();
+      if (!q) return;
+
+      const resultsEl = document.getElementById('onlineSearchResults');
+      resultsEl.innerHTML = '<div class="loader">Kitaplar ve baskılar aranıyor...</div>';
+
+      try {
+        const [gbRes, olRes] = await Promise.allSettled([
+          fetch(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(q)}&maxResults=15`).then(r => r.json()),
+          fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=10`).then(r => r.json())
+        ]);
+
+        const merged = [];
+        const seenKeys = new Set();
+
+        if (gbRes.status === 'fulfilled' && Array.isArray(gbRes.value.items)) {
+          gbRes.value.items.forEach(item => {
+            const info = item.volumeInfo || {};
+            const title = info.title || 'İsimsiz Eser';
+            const author = (info.authors && info.authors.join(', ')) || 'Bilinmeyen Yazar';
+            const key = `${title.toLowerCase().trim()}|${author.toLowerCase().trim()}`;
+            if (!seenKeys.has(key)) {
+              seenKeys.add(key);
+              const isbns = info.industryIdentifiers || [];
+              const isbnObj = isbns.find(x => x.type === 'ISBN_13') || isbns[0];
+              merged.push({
+                title,
+                author,
+                publisher: info.publisher || '',
+                year: info.publishedDate ? info.publishedDate.slice(0, 4) : '',
+                pages: info.pageCount || 200,
+                isbn: isbnObj ? isbnObj.identifier : '',
+                category: (info.categories && info.categories[0]) || '',
+                cover: info.imageLinks ? (info.imageLinks.thumbnail || info.imageLinks.smallThumbnail || '').replace('http://', 'https://') : '',
+                workKey: null
+              });
+            }
+          });
+        }
+
+        if (olRes.status === 'fulfilled' && Array.isArray(olRes.value.docs)) {
+          olRes.value.docs.forEach(doc => {
+            const title = doc.title || 'İsimsiz Eser';
+            const author = (doc.author_name && doc.author_name.join(', ')) || 'Bilinmeyen Yazar';
+            const key = `${title.toLowerCase().trim()}|${author.toLowerCase().trim()}`;
+            if (!seenKeys.has(key)) {
+              seenKeys.add(key);
+              merged.push({
+                title,
+                author,
+                publisher: (doc.publisher && doc.publisher[0]) || '',
+                year: doc.first_publish_year ? String(doc.first_publish_year) : '',
+                pages: doc.number_of_pages_median || 200,
+                isbn: (doc.isbn && doc.isbn[0]) || '',
+                category: (doc.subject && doc.subject[0]) || '',
+                cover: doc.cover_i ? `https://covers.openlibrary.org/b/id/${doc.cover_i}-M.jpg` : '',
+                workKey: doc.key || null
+              });
+            }
+          });
+        }
+
+        if (merged.length === 0) {
+          resultsEl.innerHTML = '<div class="empty-state">Sonuç bulunamadı. Farklı bir anahtar kelime deneyin.</div>';
+          return;
+        }
+
+        window._searchCandidates = merged;
+        resultsEl.innerHTML = merged.map((item, idx) => `
+          <div class="card book-card" onclick="fetchEditionsForBook(${idx})">
+            <div class="book-card-main">
+              ${renderBookCover(item)}
+              <div class="book-info">
+                <div class="book-title">${escapeHtml(item.title)}</div>
+                <div class="book-author">${escapeHtml(item.author)}</div>
+                <div class="meta-tags">
+                  ${item.publisher ? `<span class="badge">${escapeHtml(item.publisher)}</span>` : ''}
+                  ${item.year ? `<span class="badge">${escapeHtml(item.year)}</span>` : ''}
+                  <span class="badge" style="background:var(--accent-soft); color:var(--accent); border-color:rgba(99,102,241,0.3);">Baskıları Gör →</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        resultsEl.innerHTML = '<div class="empty-state">İnternet bağlantısı sağlanamadı. Lütfen bağlantınızı kontrol edin.</div>';
+      }
+    }
+
+    async function fetchEditionsForBook(candidateIdx) {
+      const base = window._searchCandidates[candidateIdx];
+      if (!base) return;
+
+      document.getElementById('editionsModalTitle').textContent = `${base.title} - Baskılar`;
+      const listEl = document.getElementById('editionsList');
+      listEl.innerHTML = '<div class="loader">Yayınevleri ve baskılar yükleniyor...</div>';
+      openModal('editionsModal');
+
+      const editions = [base];
+      const seenEditions = new Set([`${base.publisher}|${base.year}|${base.isbn}`]);
+
+      try {
+        const query = `intitle:${base.title}+inauthor:${base.author.split(',')[0]}`;
+        const gbRes = await fetch(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(query)}&maxResults=25`).then(r => r.json());
+
+        if (Array.isArray(gbRes.items)) {
+          gbRes.items.forEach(item => {
+            const info = item.volumeInfo || {};
+            const isbns = info.industryIdentifiers || [];
+            const isbnObj = isbns.find(x => x.type === 'ISBN_13') || isbns[0];
+            const ed = {
+              title: info.title || base.title,
+              author: (info.authors && info.authors.join(', ')) || base.author,
+              publisher: info.publisher || 'Belirtilmemiş Yayınevi',
+              year: info.publishedDate ? info.publishedDate.slice(0, 4) : '',
+              pages: info.pageCount || base.pages || 200,
+              isbn: isbnObj ? isbnObj.identifier : '',
+              category: (info.categories && info.categories[0]) || base.category || '',
+              cover: info.imageLinks ? (info.imageLinks.thumbnail || info.imageLinks.smallThumbnail || '').replace('http://', 'https://') : base.cover
+            };
+            const sig = `${ed.publisher}|${ed.year}|${ed.isbn}`;
+            if (!seenEditions.has(sig)) {
+              seenEditions.add(sig);
+              editions.push(ed);
+            }
+          });
+        }
+
+        if (base.workKey) {
+          const olEdRes = await fetch(`https://openlibrary.org${base.workKey}/editions.json?limit=15`).then(r => r.json());
+          if (Array.isArray(olEdRes.entries)) {
+            olEdRes.entries.forEach(entry => {
+              const pub = (entry.publishers && entry.publishers[0]) || 'Belirtilmemiş Yayınevi';
+              const yr = entry.publish_date ? String(entry.publish_date).slice(-4) : '';
+              const isbn = (entry.isbn_13 && entry.isbn_13[0]) || (entry.isbn_10 && entry.isbn_10[0]) || '';
+              const sig = `${pub}|${yr}|${isbn}`;
+              if (!seenEditions.has(sig)) {
+                seenEditions.add(sig);
+                editions.push({
+                  title: entry.title || base.title,
+                  author: base.author,
+                  publisher: pub,
+                  year: yr,
+                  pages: entry.number_of_pages || base.pages || 200,
+                  isbn: isbn,
+                  category: base.category || '',
+                  cover: (entry.covers && entry.covers[0]) ? `https://covers.openlibrary.org/b/id/${entry.covers[0]}-M.jpg` : base.cover
+                });
+              }
+            });
+          }
+        }
+      } catch (e) {}
+
+      window._currentEditions = editions;
+      listEl.innerHTML = editions.map((ed, i) => `
+        <div class="card book-card" onclick="selectEdition(${i})">
+          <div class="book-card-main">
+            ${renderBookCover(ed)}
+            <div class="book-info">
+              <div class="book-title">${escapeHtml(ed.publisher || 'Standart Baskı')}</div>
+              <div class="book-author">${escapeHtml(ed.title)}</div>
+              <div class="meta-tags">
+                ${ed.year ? `<span class="badge">Yıl: ${escapeHtml(ed.year)}</span>` : ''}
+                ${ed.pages ? `<span class="badge">${ed.pages} Sayfa</span>` : ''}
+                ${ed.isbn ? `<span class="badge">ISBN: ${escapeHtml(ed.isbn)}</span>` : ''}
+              </div>
+              <button class="btn btn-primary" style="padding:7px 13px; font-size:0.78rem; margin-top:4px;">Bu Baskıyı Seç</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectEdition(idx) {
+      const ed = window._currentEditions[idx];
+      if (!ed) return;
+      closeModal('editionsModal');
+      openBookForm(null, ed);
+    }
+
+    // Kitap Ekleme / Düzenleme Formu
+    function openBookForm(existingBook = null, prefill = null) {
+      document.getElementById('bookForm').reset();
+      document.getElementById('editBookId').value = existingBook ? existingBook.id : '';
+      document.getElementById('formModalTitle').textContent = existingBook ? 'Kitabı Düzenle' : 'Yeni Kitap Ekle';
+
+      const src = existingBook || prefill || {};
+      document.getElementById('fTitle').value = src.title || '';
+      document.getElementById('fAuthor').value = src.author || '';
+      document.getElementById('fPublisher').value = src.publisher || '';
+      document.getElementById('fYear').value = src.year || '';
+      document.getElementById('fIsbn').value = src.isbn || '';
+      document.getElementById('fCategory').value = src.category || '';
+      document.getElementById('fStatus').value = src.status || 'reading';
+      document.getElementById('fRating').value = src.rating || 0;
+      document.getElementById('fTotalPages').value = src.totalPages || src.pages || 200;
+      document.getElementById('fCurrentPage').value = src.currentPage || 0;
+      document.getElementById('fStartDate').value = src.startDate || new Date().toISOString().slice(0, 10);
+      document.getElementById('fEndDate').value = src.endDate || '';
+      document.getElementById('fCover').value = src.cover || '';
+      document.getElementById('fNotes').value = src.notes || '';
+
+      openModal('bookFormModal');
+    }
+
+    function handleStatusChange() {
+      const status = document.getElementById('fStatus').value;
+      const total = parseInt(document.getElementById('fTotalPages').value || 0, 10);
+      if (status === 'read') {
+        document.getElementById('fCurrentPage').value = total;
+        if (!document.getElementById('fEndDate').value) {
+          document.getElementById('fEndDate').value = new Date().toISOString().slice(0, 10);
+        }
+      }
+    }
+
+    function saveBook(e) {
+      e.preventDefault();
+      const id = document.getElementById('editBookId').value;
+      const status = document.getElementById('fStatus').value;
+      const totalPages = Math.max(1, parseInt(document.getElementById('fTotalPages').value || 1, 10));
+      let currentPage = Math.max(0, parseInt(document.getElementById('fCurrentPage').value || 0, 10));
+      if (status === 'read') currentPage = totalPages;
+
+      const payload = {
+        id: id || ('bk_' + Date.now()),
+        title: document.getElementById('fTitle').value.trim(),
+        author: document.getElementById('fAuthor').value.trim(),
+        publisher: document.getElementById('fPublisher').value.trim(),
+        year: document.getElementById('fYear').value.trim(),
+        isbn: document.getElementById('fIsbn').value.trim(),
+        category: document.getElementById('fCategory').value.trim(),
+        status,
+        rating: parseInt(document.getElementById('fRating').value || 0, 10),
+        totalPages,
+        currentPage,
+        startDate: document.getElementById('fStartDate').value,
+        endDate: document.getElementById('fEndDate').value,
+        cover: document.getElementById('fCover').value.trim(),
+        notes: document.getElementById('fNotes').value.trim(),
+        quotes: id ? (books.find(b => b.id === id)?.quotes || []) : []
+      };
+
+      if (id) {
+        const index = books.findIndex(b => b.id === id);
+        if (index !== -1) books[index] = payload;
+        showToast('Kitap güncellendi.');
+      } else {
+        books.unshift(payload);
+        showToast('Kitap arşive eklendi.');
+      }
+
+      saveStorage();
+      closeModal('bookFormModal');
+      switchTab('library');
+    }
+
+    // Kitap Detay & Alıntılar
+    function openDetail(id) {
+      const b = books.find(x => x.id === id);
+      if (!b) return;
+
+      const stars = b.rating > 0 ? '★'.repeat(b.rating) + '☆'.repeat(5 - b.rating) : 'Puansız';
+      const quotesHtml = (b.quotes || []).length
+        ? b.quotes.map((qt, i) => `
+            <div style="background:var(--surface-soft); border-left:3px solid var(--accent-2); padding:10px 12px; border-radius:10px; margin-bottom:8px;">
+              <p class="quote-text" style="font-size:0.88rem; margin-bottom:4px;">"${escapeHtml(qt.text)}"</p>
+              <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-secondary);">
+                <span>Sayfa: ${escapeHtml(qt.page || '-')}</span>
+                <button style="background:none; border:none; color:var(--danger); cursor:pointer; font-weight:700;" onclick="deleteQuote('${b.id}', ${i})">Sil</button>
+              </div>
+            </div>
+          `).join('')
+        : '<p style="font-size:0.82rem; color:var(--text-secondary);">Henüz alıntı eklenmemiş.</p>';
+
+      document.getElementById('detailModalContent').innerHTML = `
+        <div class="modal-handle"></div>
+        <div class="modal-header">
+          <div class="modal-title" style="font-family:'Lora',serif;">${escapeHtml(b.title)}</div>
+          <button class="close-btn" onclick="closeModal('detailModal')">✕</button>
+        </div>
+
+        <div style="display:flex; gap:15px; margin-bottom:14px;">
+          ${renderBookCover(b, 'width:88px; height:130px;')}
+          <div>
+            <p style="font-weight:700; font-size:0.96rem; margin-bottom:4px;">${escapeHtml(b.author)}</p>
+            <p style="font-size:0.82rem; color:var(--text-secondary);">Yayınevi: <strong>${escapeHtml(b.publisher || '-')}</strong></p>
+            <p style="font-size:0.82rem; color:var(--text-secondary);">Basım Yılı: <strong>${escapeHtml(b.year || '-')}</strong></p>
+            <p style="font-size:0.82rem; color:var(--text-secondary);">ISBN: <strong>${escapeHtml(b.isbn || '-')}</strong></p>
+            <p style="font-size:0.82rem; color:var(--text-secondary);">İlerleme: <strong>${b.currentPage} / ${b.totalPages} sayfa</strong></p>
+            <p style="font-size:0.9rem; color:#f59e0b; font-weight:800; margin-top:4px;">${stars}</p>
+          </div>
+        </div>
+
+        ${b.notes ? `
+          <div style="background:var(--surface-soft); border:1px solid var(--border); padding:11px 13px; border-radius:14px; margin-bottom:14px;">
+            <strong style="font-size:0.78rem; color:var(--text-secondary); display:block; margin-bottom:4px;">Kitaba Dair Düşüncelerim:</strong>
+            <p style="font-size:0.88rem;">${escapeHtml(b.notes)}</p>
+          </div>
+        ` : ''}
+
+        <div style="margin-bottom:16px;">
+          <strong style="font-size:0.9rem; display:block; margin-bottom:8px;">Kitaptan Alıntılar</strong>
+          ${quotesHtml}
+          <div style="display:flex; gap:6px; margin-top:10px;">
+            <input type="text" id="newQuoteText" class="input" placeholder="Alıntı cümlesi..." />
+            <input type="text" id="newQuotePage" class="input" style="width:80px;" placeholder="Syf" />
+            <button class="btn btn-primary" onclick="addQuote('${b.id}')">Ekle</button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <button class="btn btn-outline" onclick="closeModal('detailModal'); openBookForm(books.find(x=>x.id==='${b.id}'))">Düzenle</button>
+          <button class="btn btn-danger" onclick="deleteBook('${b.id}')">Arşivden Sil</button>
+        </div>
+      `;
+      openModal('detailModal');
+    }
+
+    function addQuote(bookId) {
+      const text = document.getElementById('newQuoteText').value.trim();
+      const page = document.getElementById('newQuotePage').value.trim();
+      if (!text) return;
+      const b = books.find(x => x.id === bookId);
+      if (!b) return;
+      b.quotes = b.quotes || [];
+      b.quotes.unshift({ text, page, date: new Date().toISOString().slice(0, 10) });
+      saveStorage();
+      openDetail(bookId);
+      showToast('Alıntı kaydedildi.');
+    }
+
+    function deleteQuote(bookId, idx) {
+      const b = books.find(x => x.id === bookId);
+      if (!b) return;
+      b.quotes.splice(idx, 1);
+      saveStorage();
+      openDetail(bookId);
+    }
+
+    function deleteBook(id) {
+      if (!confirm('Bu kitabı arşivinizden silmek istediğinize emin misiniz?')) return;
+      books = books.filter(b => b.id !== id);
+      saveStorage();
+      closeModal('detailModal');
+      renderLibrary();
+      showToast('Kitap silindi.');
+    }
+
+    function renderAllQuotes() {
+      const q = document.getElementById('quoteSearchInput').value.trim().toLowerCase();
+      const all = [];
+      books.forEach(b => {
+        (b.quotes || []).forEach(qt => {
+          if (!q || qt.text.toLowerCase().includes(q) || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q)) {
+            all.push({ ...qt, bookTitle: b.title, bookAuthor: b.author, bookId: b.id });
+          }
+        });
+      });
+
+      const el = document.getElementById('allQuotesList');
+      if (all.length === 0) {
+        el.innerHTML = '<div class="empty-state">Kayıtlı alıntı bulunamadı. Kitap detayına girerek beğendiğiniz satırları ekleyebilirsiniz.</div>';
+        return;
+      }
+
+      el.innerHTML = all.map(item => `
+        <div class="card quote-card" onclick="openDetail('${item.bookId}')" style="cursor:pointer;">
+          <p class="quote-text">"${escapeHtml(item.text)}"</p>
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-secondary);">
+            <span><strong>${escapeHtml(item.bookTitle)}</strong> — ${escapeHtml(item.bookAuthor)}</span>
+            <span>Sayfa ${escapeHtml(item.page || '-')}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderStats() {
+      const readBooks = books.filter(b => b.status === 'read');
+      const totalPages = books.reduce((sum, b) => sum + parseInt(b.currentPage || 0, 10), 0);
+      const rated = books.filter(b => b.rating > 0);
+      const avgRating = rated.length ? (rated.reduce((s, b) => s + b.rating, 0) / rated.length).toFixed(1) : '0.0';
+
+      document.getElementById('statReadBooks').textContent = readBooks.length;
+      document.getElementById('statTotalPages').textContent = totalPages.toLocaleString('tr-TR');
+      document.getElementById('statAvgRating').textContent = avgRating;
+
+      const currentYear = String(new Date().getFullYear());
+      document.getElementById('goalYear').textContent = currentYear;
+      const readThisYear = readBooks.filter(b => (b.endDate || '').startsWith(currentYear)).length || readBooks.length;
+      const pct = Math.min(100, Math.round((readThisYear / Math.max(1, yearlyGoal)) * 100));
+
+      document.getElementById('goalProgressFill').style.width = pct + '%';
+      document.getElementById('goalProgressText').textContent = `${readThisYear} / ${yearlyGoal} kitap`;
+      document.getElementById('goalPercentText').textContent = `%${pct}`;
+
+      renderDistribution(books, 'author', 'topAuthorsList');
+      renderDistribution(books, 'publisher', 'topPublishersList');
+    }
+
+    function renderDistribution(list, field, targetId) {
+      const map = {};
+      list.forEach(b => {
+        const val = (b[field] || '').trim();
+        if (val) map[val] = (map[val] || 0) + 1;
+      });
+      const sorted = Object.entries(map).sort((a, b) => b[1] - a[1]).slice(0, 6);
+      const el = document.getElementById(targetId);
+      if (sorted.length === 0) {
+        el.innerHTML = '<p style="font-size:0.82rem; color:var(--text-secondary);">Henüz yeterli veri yok.</p>';
+        return;
+      }
+      el.innerHTML = sorted.map(([name, count]) => `
+        <div class="list-row">
+          <span>${escapeHtml(name)}</span>
+          <strong>${count} kitap</strong>
+        </div>
+      `).join('');
+    }
+
+    function editGoal() {
+      const val = prompt('Yıllık kitap okuma hedefiniz kaç?', yearlyGoal);
+      const parsed = parseInt(val, 10);
+      if (parsed && parsed > 0) {
+        yearlyGoal = parsed;
+        localStorage.setItem(GOAL_KEY, String(yearlyGoal));
+        renderStats();
+      }
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify({ books, yearlyGoal, exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kitapligim-yedek-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Arşiv yedeği indirildi.');
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (Array.isArray(data.books)) {
+            books = data.books;
+            if (data.yearlyGoal) yearlyGoal = data.yearlyGoal;
+            saveStorage();
+            renderLibrary();
+            renderStats();
+            showToast('Yedek başarıyla geri yüklendi.');
+          } else {
+            alert('Geçersiz yedek dosyası.');
+          }
+        } catch (err) {
+          alert('Dosya okunamadı.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    if (books.length === 0) {
+      books = [
+        {
+          id: 'bk_demo_1',
+          title: 'Kürk Mantolu Madonna',
+          author: 'Sabahattin Ali',
+          publisher: 'Yapı Kredi Yayınları',
+          year: '2022',
+          isbn: '9789753638029',
+          category: 'Roman',
+          status: 'reading',
+          rating: 0,
+          totalPages: 160,
+          currentPage: 95,
+          startDate: '2026-11-20',
+          endDate: '',
+          cover: '',
+          notes: '',
+          quotes: [
+            { text: 'Dünyada en mühim şey, insanın kendi kendine karşı dürüst olmasıdır.', page: '84', date: '2026-11-24' }
+          ]
+        }
+      ];
+      saveStorage();
+    }
+
+    renderLibrary();
+  </script>
+</body>
+</html>
